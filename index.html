@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ArkadMY - iOS Game Ports & IPA</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-14">
+
+  <!-- TOP NAVBAR & CERT STATUS -->
+  <div class="sticky top-0 z-30 bg-zinc-950/80 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-pulse"></span>
+      <span class="font-extrabold text-base tracking-tight text-white">Arkad<span class="text-pink-500">MY</span></span>
+    </div>
+    <!-- Status Sijil (Tukar bg-emerald-500/20 ke bg-red-500/20 jika revoke) -->
+    <div class="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 px-3 py-1 rounded-full text-[11px] font-bold">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      CERT: SIGNED
+    </div>
+  </div>
+
+  <!-- HERO FEATURED BANNER -->
+  <div class="relative overflow-hidden bg-zinc-900 pt-6 pb-7 px-5 border-b border-white/10">
+    <img id="hero-bg" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 blur-2xl scale-125 pointer-events-none transition-all duration-500" />
+    <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/60 to-zinc-950 pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center">
+      <div class="w-36 h-48 rounded-2xl overflow-hidden shadow-2xl border border-white/15 mb-4 bg-zinc-800">
+        <img id="hero-poster" src="" alt="Featured" class="w-full h-full object-cover" />
+      </div>
+
+      <span id="hero-badge" class="text-[11px] font-bold bg-pink-500/20 text-pink-400 border border-pink-500/30 px-3 py-0.5 rounded-full mb-2">
+        iOS Port &bull; Featured
+      </span>
+
+      <h1 id="hero-title" class="text-xl font-extrabold tracking-tight text-white mb-1">PES 2017 iOS Port</h1>
+      <p id="hero-meta" class="text-xs text-zinc-400 mb-4">Bola Sepak &bull; IPA + Data &bull; Offline</p>
+
+      <a id="hero-link" href="#" target="_blank" class="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-6 py-2.5 rounded-full shadow-lg shadow-pink-600/30 active:scale-95 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Dapatkan IPA & Data
+      </a>
+
+      <div id="hero-dots" class="flex items-center gap-1.5 mt-4"></div>
+    </div>
+  </div>
+
+  <!-- SEARCH & FILTER -->
+  <div class="px-4 mt-5">
+    <div class="relative mb-3">
+      <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Cari game (PES, GTA V, Battlefield, Forza)..." class="w-full bg-zinc-900 text-sm text-white placeholder-zinc-500 pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-pink-500" />
+    </div>
+
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+      <button data-cat="Semua" class="cat-btn bg-pink-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap">Semua</button>
+      <button data-cat="IPA + Data" class="cat-btn bg-zinc-900 text-zinc-400 border border-white/10 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap">IPA + Data</button>
+      <button data-cat="ISO / Emu" class="cat-btn bg-zinc-900 text-zinc-400 border border-white/10 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap">ISO / Emu</button>
+      <button data-cat="Web Edition" class="cat-btn bg-zinc-900 text-zinc-400 border border-white/10 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap">Web Edition</button>
+    </div>
+  </div>
+
+  <!-- GAME GRID -->
+  <div id="game-grid" class="px-4 mt-3 grid grid-cols-2 gap-3.5"></div>
+
+  <!-- EMPTY STATE -->
+  <div id="empty-state" class="hidden text-center py-10 px-4">
+    <p class="text-xs font-semibold text-zinc-500">Tiada game dijumpai. Cuba kata kunci lain.</p>
+  </div>
+
+  <!-- REQUEST / TELEGRAM BOX -->
+  <div class="px-4 mt-8">
+    <div class="bg-zinc-900/90 border border-white/10 rounded-2xl p-4 text-center">
+      <h2 class="text-sm font-bold text-white mb-1">Link Revoke atau Nak Request Game?</h2>
+      <p class="text-xs text-zinc-400 mb-3">Semua fail IPA, data folder & kemas kini terkini dikongsi terus di saluran Telegram.</p>
+      <a href="https://t.me" target="_blank" class="inline-block w-full bg-white text-zinc-950 font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">
+        Buka Saluran Telegram
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const GAMES = [
+      {
+        title: "PES 2017 iOS Port",
+        category: "Bola Sepak",
+        type: "IPA + Data",
+        badge: "IPA",
+        size: "2.1 GB",
+        featured: true,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      },
+      {
+        title: "GTA V Mobile Port",
+        category: "Aksi",
+        type: "IPA + Data",
+        badge: "IPA",
+        size: "3.4 GB",
+        featured: true,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      },
+      {
+        title: "Battlefield 3 (ENG)",
+        category: "Shooter",
+        type: "ISO / Emu",
+        badge: "ISO",
+        size: "4.2 GB",
+        featured: true,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      },
+      {
+        title: "Forza Horizon x360",
+        category: "Perlumbaan",
+        type: "ISO / Emu",
+        badge: "ISO",
+        size: "3.8 GB",
+        featured: false,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      },
+      {
+        title: "PES 2013 Web Edition",
+        category: "Bola Sepak",
+        type: "Web Edition",
+        badge: "WEB",
+        size: "No Install",
+        featured: false,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      },
+      {
+        title: "NFS Most Wanted",
+        category: "Perlumbaan",
+        type: "Web Edition",
+        badge: "WEB",
+        size: "No Install",
+        featured: false,
+        poster: "https://unsplash.com",
+        link: "https://t.me"
+      }
+    ];
+
+    let activeCategory = "Semua";
+    let searchQuery = "";
+    let heroIndex = 0;
+    const featuredGames = GAMES.filter(g => g.featured);
+
+    function renderHero() {
+      if (!featuredGames.length) return;
+      const g = featuredGames[heroIndex % featuredGames.length];
+      document.getElementById("hero-bg").src = g.poster;
+      document.getElementById("hero-poster").src = g.poster;
+      document.getElementById("hero-badge").textContent = `${g.type} • Featured`;
+      document.getElementById("hero-title").textContent = g.title;
+      document.getElementById("hero-meta").textContent = `${g.category} • ${g.size} • Offline`;
+      document.getElementById("hero-link").href = g.link;
+
+      document.getElementById("hero-dots").innerHTML = featuredGames.map((_, i) => `
+        <button onclick="setHero(${i})" class="h-1.5 rounded-full transition-all ${i === heroIndex ? 'w-5 bg-pink-500' : 'w-1.5 bg-white/30'}"></button>
+      `).join("");
+    }
+
+    function setHero(i) { heroIndex = i; renderHero(); }
+    setInterval(() => { heroIndex = (heroIndex + 1) % featuredGames.length; renderHero(); }, 4500);
+
+    function renderGames() {
+      const grid = document.getElementById("game-grid");
+      const empty = document.getElementById("empty-state");
+      const filtered = GAMES.filter(g => {
+        const matchCat = activeCategory === "Semua" || g.type === activeCategory;
+        const matchSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(g => `
+        <a href="${g.link}" target="_blank" class="group relative block rounded-2xl overflow-hidden bg-zinc-900 aspect-[3/4] border border-white/10 active:scale-95 transition">
+          <img src="${g.poster}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
+          <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+            <span class="bg-emerald-500 text-zinc-950 text-[10px] font-black px-2 py-0.5 rounded-md">FREE</span>
+            <span class="bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">${g.badge}</span>
+          </div>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5">
+            <h3 class="font-bold text-xs text-white leading-tight line-clamp-1 mb-1">${g.title}</h3>
+            <div class="flex items-center justify-between text-[10px] text-zinc-400">
+              <span>${g.category}</span>
+              <span class="bg-white/10 text-zinc-200 px-1.5 py-0.5 rounded font-semibold">${g.size}</span>
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = "cat-btn bg-zinc-900 text-zinc-400 border border-white/10 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap";
+        });
+        btn.className = "cat-btn bg-pink-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap";
+        activeCategory = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    renderHero();
+    renderGames();
+  </script>
+</body>
+</html>
