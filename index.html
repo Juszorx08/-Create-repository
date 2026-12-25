@@ -1,69 +1,568 @@
 ￼
-LACOKA NOSTRA
-GAME LIBRARY · iOS
-￼ WELCOME TO THE LIBRARY
-YOUR NEXT GAME STARTS HERE.
-Katalog game untuk iPhone. Cari game, semak kategori dan lihat maklumat sebelum mencuba.
-EXPLORE GAMES ↘
-Game Library
-6 games
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lacoka Nostra — Game Library · iOS</title>
+  <style>
+    /* =========================================
+       BAHAGIAN 1: GAYA & REKA BENTUK (CSS)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
 
-TerbaruNama A–Z
-Semua
-Action
-RPG
-Sports
-Adventure
-⚔️
-PHANTOM BLADE ZERO
-FREE
-VH
-145 GB
-Phantom Blade Zero
-★ 5.0
-Action
-Lihat maklumat
-🍥
-NARUTO ULTIMATE NINJA
-FREE
-18 GB
-Naruto Ultimate Ninja
-★ 5.0
-Action
-Lihat maklumat
-🐉
-DRAGON BALL Z
-FREE
-30 GB
-Dragon Ball Z: Kakarot
-★ 5.0
-Action
-Lihat maklumat
-🐒
-BLACK MYTH WUKONG
-FREE
-VH
-120 GB
-Black Myth Wukong
-★ 5.0
-Action
-Lihat maklumat
-✦
-ELDEN RING
-FREE
-50 GB
-Elden Ring
-★ 5.0
-RPG
-Lihat maklumat
-⚽
-FC 27
-FREE
-VH
-35 GB
-FC 27
-★ 5.0
-Sports
-Lihat maklumat
-Nota: Ini demo katalog. Label, saiz dan rating ialah kandungan contoh. Pautan muat turun hanya akan ditambah untuk game atau fail yang sah diedarkan.
-© 2026 Lacoka Nostra · Fan-made game catalogue
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #a1a1aa;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 36px 20px 32px;
+      background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.16), transparent 60%),
+                  linear-gradient(180deg, #121217 0%, #09090b 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .welcome-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f472b6;
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .hero p {
+      font-size: 13px;
+      color: #a1a1aa;
+      max-width: 440px;
+      margin-bottom: 22px;
+    }
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #09090b;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 12px 20px;
+      border-radius: 12px;
+    }
+
+    /* MAIN LIBRARY CONTAINER */
+    .library {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+    .lib-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .lib-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .game-count {
+      font-size: 12px;
+      color: #a1a1aa;
+      background: #18181b;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* SEARCH & SORT BAR */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #ec4899;
+    }
+    .sort-select {
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* CATEGORY PILLS */
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #a1a1aa;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    /* GAME CARDS GRID (2 KOLUM) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: #131318;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-cover {
+      position: relative;
+      padding: 16px 12px 14px;
+      background: linear-gradient(145deg, #1f1f29, #131318);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+    .card-emoji {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .card-banner-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #e4e4e7;
+    }
+    .card-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .badge {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .b-free { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .b-vh { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+    .b-size { background: rgba(255, 255, 255, 0.08); color: #d4d4d8; }
+
+    .card-body {
+      padding: 12px;
+    }
+    .card-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+    }
+    .star { color: #fbbf24; font-weight: 700; }
+    .info-btn {
+      width: 100%;
+      background: #1f1f26;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .info-btn:active {
+      background: #ec4899;
+      border-color: #ec4899;
+    }
+
+    /* FOOTER */
+    .footer {
+      max-width: 680px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #71717a;
+    }
+    .footer p { margin-bottom: 6px; }
+
+    /* MODAL POPUP (LIHAT MAKLUMAT) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #141419;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .modal-desc {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-bottom: 16px;
+    }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #ec4899;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       BAHAGIAN 2: HEADER & HERO BANNER
+       ========================================= -->
+  <header class="topbar">
+    <span class="brand-title">LACOKA NOSTRA</span>
+    <span class="brand-sub">GAME LIBRARY &middot; iOS</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="welcome-pill">WELCOME TO THE LIBRARY</span>
+      <h1>YOUR NEXT<br>GAME STARTS HERE.</h1>
+      <p>Katalog game untuk iPhone. Cari game, semak kategori dan lihat maklumat sebelum mencuba.</p>
+      <a href="#library" class="explore-btn">EXPLORE GAMES &#8600;</a>
+    </div>
+  </section>
+
+  <!-- =========================================
+       BAHAGIAN 3: KATALOG, CARIAN & KATEGORI
+       ========================================= -->
+  <main id="library" class="library">
+    <div class="lib-header">
+      <h2>Game Library</h2>
+      <span id="game-count" class="game-count">6 games</span>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="search-input" class="search-input" placeholder="Cari game..." />
+      <select id="sort-select" class="sort-select">
+        <option value="newest">Terbaru</option>
+        <option value="az">Nama A–Z</option>
+      </select>
+    </div>
+
+    <div class="cats">
+      <button class="cat-btn active" data-cat="Semua">Semua</button>
+      <button class="cat-btn" data-cat="Action">Action</button>
+      <button class="cat-btn" data-cat="RPG">RPG</button>
+      <button class="cat-btn" data-cat="Sports">Sports</button>
+      <button class="cat-btn" data-cat="Adventure">Adventure</button>
+    </div>
+
+    <div id="game-grid" class="grid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Nota: Label, saiz dan maklumat dikemas kini secara berkala mengikut ketersediaan fail.</p>
+    <p>&copy; 2026 Lacoka Nostra &middot; Fan-made game catalogue</p>
+  </footer>
+
+  <!-- MODAL POP-UP MAKLUMAT GAME -->
+  <div id="modal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="m-title" style="font-size:17px; font-weight:800;">Nama Game</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <p id="m-meta" style="font-size:11px; color:#f472b6; font-weight:700; margin-bottom:8px;">Action &middot; 145 GB</p>
+      <p id="m-desc" class="modal-desc">Keterangan game dan cara pemasangan akan dipaparkan di sini.</p>
+      <a id="m-link" href="https://t.me" target="_blank" class="dl-btn">Buka Pautan di Telegram &rarr;</a>
+    </div>
+  </div>
+
+  <!-- =========================================
+       BAHAGIAN 4: DATA GAME & LOGIK (JAVASCRIPT)
+       ========================================= -->
+  <script>
+    // EDIT SENARAI GAME ANDA DI SINI SAHAJA (1 Game = 1 Link Telegram)
+    const GAMES = [
+      {
+        id: 1,
+        emoji: "⚔️",
+        banner: "PHANTOM BLADE ZERO",
+        title: "Phantom Blade Zero",
+        category: "Action",
+        size: "145 GB",
+        vh: true,
+        rating: "5.0",
+        desc: "Game aksi pertarungan pantas. Tekan butang di bawah untuk terus ke pos fail dan panduan pemasangan di Telegram.",
+        link: "https://t.me"
+      },
+      {
+        id: 2,
+        emoji: "🍥",
+        banner: "NARUTO ULTIMATE NINJA",
+        title: "Naruto Ultimate Ninja",
+        category: "Action",
+        size: "18 GB",
+        vh: false,
+        rating: "5.0",
+        desc: "Pertarungan ninja penuh aksi untuk iPhone. Sokong kawalan sentuh dan controller.",
+        link: "https://t.me"
+      },
+      {
+        id: 3,
+        emoji: "🐉",
+        banner: "DRAGON BALL Z",
+        title: "Dragon Ball Z: Kakarot",
+        category: "Action",
+        size: "30 GB",
+        vh: false,
+        rating: "5.0",
+        desc: "Ikuti jalan cerita penuh Dragon Ball Z dengan grafik konsol terus di iPhone.",
+        link: "https://t.me"
+      },
+      {
+        id: 4,
+        emoji: "🐒",
+        banner: "BLACK MYTH WUKONG",
+        title: "Black Myth Wukong",
+        category: "Action",
+        size: "120 GB",
+        vh: true,
+        rating: "5.0",
+        desc: "Pengembaraan epik Sun Wukong. Pastikan ruang storan mencukupi sebelum memuat turun.",
+        link: "https://t.me"
+      },
+      {
+        id: 5,
+        emoji: "✦",
+        banner: "ELDEN RING",
+        title: "Elden Ring",
+        category: "RPG",
+        size: "50 GB",
+        vh: false,
+        rating: "5.0",
+        desc: "Dunia terbuka RPG yang mencabar. Fail lengkap disediakan melalui saluran Telegram.",
+        link: "https://t.me"
+      },
+      {
+        id: 6,
+        emoji: "⚽",
+        banner: "FC 27",
+        title: "FC 27",
+        category: "Sports",
+        size: "35 GB",
+        vh: true,
+        rating: "5.0",
+        desc: "Permainan bola sepak terkini dengan jersi dan skuad musim baharu.",
+        link: "https://t.me"
+      }
+    ];
+
+    let activeCat = "Semua";
+    let searchQuery = "";
+    let sortBy = "newest";
+
+    function renderGames() {
+      let list = GAMES.filter(g => {
+        const matchCat = activeCat === "Semua" || g.category === activeCat;
+        const matchSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (sortBy === "az") {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        list.sort((a, b) => b.id - a.id);
+      }
+
+      document.getElementById("game-count").textContent = `${list.length} games`;
+      document.getElementById("game-grid").innerHTML = list.map(g => `
+        <div class="card">
+          <div class="card-cover">
+            <span class="card-emoji">${g.emoji}</span>
+            <div class="card-banner-title">${g.banner}</div>
+            <div class="card-badges">
+              <span class="badge b-free">FREE</span>
+              ${g.vh ? '<span class="badge b-vh">VH</span>' : ''}
+              <span class="badge b-size">${g.size}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">${g.title}</div>
+            <div class="card-meta">
+              <span class="star">&#9733; ${g.rating}</span>
+              <span>${g.category}</span>
+            </div>
+            <button class="info-btn" onclick="openModal(${g.id})">Lihat maklumat</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const g = GAMES.find(item => item.id === id);
+      if (!g) return;
+      document.getElementById("m-title").textContent = g.title;
+      document.getElementById("m-meta").textContent = `${g.category} • ${g.size} • FREE`;
+      document.getElementById("m-desc").textContent = g.desc;
+      document.getElementById("m-link").href = g.link;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    document.getElementById("sort-select").addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderGames();
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>
