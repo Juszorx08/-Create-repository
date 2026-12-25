@@ -1,267 +1,69 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ArkadMY — iOS Game Library</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #07070a;
-      color: #ffffff;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-  </style>
-</head>
-<body class="pb-16 selection:bg-pink-500 selection:text-white">
+￼
+LACOKA NOSTRA
+GAME LIBRARY · iOS
+￼ WELCOME TO THE LIBRARY
+YOUR NEXT GAME STARTS HERE.
+Katalog game untuk iPhone. Cari game, semak kategori dan lihat maklumat sebelum mencuba.
+EXPLORE GAMES ↘
+Game Library
+6 games
 
-  <!-- TOP GLASS NAVBAR -->
-  <nav class="sticky top-0 z-40 bg-[#07070a]/80 backdrop-blur-xl border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-600 to-purple-600 flex items-center justify-center font-extrabold text-sm shadow-lg shadow-pink-600/30">
-        A
-      </div>
-      <div>
-        <h1 class="font-extrabold text-sm tracking-tight leading-none">Arkad<span class="text-pink-500">MY</span></h1>
-        <p class="text-[10px] text-zinc-400 font-medium mt-0.5">iOS Game Library</p>
-      </div>
-    </div>
-
-    <!-- STATUS SIJIL -->
-    <div class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wide">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-      CERT: SIGNED
-    </div>
-  </nav>
-
-  <!-- HERO SPOTLIGHT BANNER (MACAM MIAOLT / APP STORE) -->
-  <section class="relative overflow-hidden pt-7 pb-8 px-5 border-b border-white/10">
-    <!-- Glow & Blur Background -->
-    <img id="hero-bg" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40 blur-3xl scale-125 pointer-events-none transition-all duration-700" />
-    <div class="absolute inset-0 bg-gradient-to-b from-[#07070a]/30 via-[#07070a]/70 to-[#07070a] pointer-events-none"></div>
-
-    <div class="relative z-10 flex flex-col items-center text-center max-w-md mx-auto">
-      <!-- Poster Kad Utama -->
-      <div class="relative w-40 h-52 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(236,72,153,0.25)] border border-white/20 mb-4 bg-zinc-900">
-        <img id="hero-poster" src="" alt="Featured" class="w-full h-full object-cover transition-all duration-500" />
-        <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-md text-[10px] font-bold px-2 py-0.5 rounded-md border border-white/10 text-pink-400">
-          HOT
-        </span>
-      </div>
-
-      <span id="hero-badge" class="glass text-[10px] font-bold text-pink-400 px-3 py-1 rounded-full mb-2 uppercase tracking-wider">
-        IPA + Data &bull; iOS Port
-      </span>
-
-      <h2 id="hero-title" class="text-2xl font-extrabold tracking-tight text-white mb-1">PES 2017 iOS Port</h2>
-      <p id="hero-meta" class="text-xs text-zinc-400 mb-5">Bola Sepak &bull; 2.1 GB &bull; Offline Mode</p>
-
-      <!-- Butang Utama -->
-      <a id="hero-link" href="#" target="_blank" class="w-full max-w-[240px] flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-rose-500 hover:opacity-95 text-white font-bold text-xs py-3 px-6 rounded-2xl shadow-lg shadow-pink-600/30 active:scale-95 transition">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.99-1.73 6.65-2.87 7.98-3.43 3.8-1.58 4.59-1.85 5.1-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.07-.01.24-.02.38z"/></svg>
-        Dapatkan di Telegram
-      </a>
-
-      <!-- Dots Slider -->
-      <div id="hero-dots" class="flex items-center gap-1.5 mt-5"></div>
-    </div>
-  </section>
-
-  <!-- BAR CARIAN & KATEGORI -->
-  <section class="px-4 mt-5 max-w-2xl mx-auto">
-    <div class="relative mb-3.5">
-      <svg class="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input id="search-input" type="text" placeholder="Cari tajuk game (PES, GTA V, Battlefield)..." class="w-full glass text-sm text-white placeholder-zinc-500 pl-11 pr-4 py-3 rounded-2xl focus:outline-none focus:border-pink-500/60 transition" />
-    </div>
-
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-      <button data-cat="Semua" class="cat-btn bg-pink-600 text-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-md shadow-pink-600/20">Semua</button>
-      <button data-cat="IPA + Data" class="cat-btn glass text-zinc-300 text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">IPA + Data</button>
-      <button data-cat="ISO / Emu" class="cat-btn glass text-zinc-300 text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">ISO / Emu</button>
-      <button data-cat="Web Edition" class="cat-btn glass text-zinc-300 text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap">Web Edition</button>
-    </div>
-  </section>
-
-  <!-- GRID KAD GAME (2 KOLUM) -->
-  <main id="game-grid" class="px-4 mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto"></main>
-
-  <!-- KOSONG -->
-  <div id="empty-state" class="hidden text-center py-12 px-4">
-    <p class="text-xs font-semibold text-zinc-500">Tiada game dijumpai untuk carian ini.</p>
-  </div>
-
-  <!-- FOOTER SOKONGAN / REQUEST -->
-  <footer class="px-4 mt-10 max-w-2xl mx-auto">
-    <div class="glass rounded-3xl p-5 text-center relative overflow-hidden">
-      <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-600/20 blur-2xl rounded-full pointer-events-none"></div>
-      <h3 class="text-sm font-extrabold text-white mb-1">Nak Request Game atau Support?</h3>
-      <p class="text-xs text-zinc-400 mb-4 leading-relaxed">Semua fail IPA, Data & kemas kini terkini terus dikongsi dalam saluran rasmi Telegram.</p>
-      <div class="grid grid-cols-2 gap-2.5">
-        <a href="https://t.me" target="_blank" class="bg-white text-black font-extrabold text-xs py-2.5 rounded-xl active:scale-95 transition">
-          Join Telegram
-        </a>
-        <a href="https://sociabuzz.com" target="_blank" class="glass text-pink-400 border-pink-500/30 font-extrabold text-xs py-2.5 rounded-xl active:scale-95 transition">
-          Support / Request
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // ========================================================
-    // 1 GAME = 1 LINK TELEGRAM SAHAJA (RINGKAS & KEMAS)
-    // ========================================================
-    const GAMES = [
-      {
-        title: "PES 2017 iOS Port",
-        category: "Bola Sepak",
-        type: "IPA + Data",
-        badge: "IPA",
-        size: "2.1 GB",
-        featured: true,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      },
-      {
-        title: "GTA V Mobile Port",
-        category: "Open World",
-        type: "IPA + Data",
-        badge: "IPA",
-        size: "3.4 GB",
-        featured: true,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      },
-      {
-        title: "Battlefield 3 (ENG)",
-        category: "Shooter",
-        type: "ISO / Emu",
-        badge: "ISO",
-        size: "4.2 GB",
-        featured: true,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      },
-      {
-        title: "Forza Horizon x360",
-        category: "Perlumbaan",
-        type: "ISO / Emu",
-        badge: "ISO",
-        size: "3.8 GB",
-        featured: false,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      },
-      {
-        title: "PES 2013 Web Edition",
-        category: "Bola Sepak",
-        type: "Web Edition",
-        badge: "WEB",
-        size: "No Install",
-        featured: false,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      },
-      {
-        title: "NFS Most Wanted",
-        category: "Perlumbaan",
-        type: "Web Edition",
-        badge: "WEB",
-        size: "No Install",
-        featured: false,
-        poster: "https://unsplash.com",
-        link: "https://t.me"
-      }
-    ];
-
-    let activeCategory = "Semua";
-    let searchQuery = "";
-    let heroIndex = 0;
-    const featuredGames = GAMES.filter(g => g.featured);
-
-    function renderHero() {
-      if (!featuredGames.length) return;
-      const g = featuredGames[heroIndex % featuredGames.length];
-      document.getElementById("hero-bg").src = g.poster;
-      document.getElementById("hero-poster").src = g.poster;
-      document.getElementById("hero-badge").textContent = `${g.type} • Featured`;
-      document.getElementById("hero-title").textContent = g.title;
-      document.getElementById("hero-meta").textContent = `${g.category} • ${g.size}`;
-      document.getElementById("hero-link").href = g.link;
-
-      document.getElementById("hero-dots").innerHTML = featuredGames.map((_, i) => `
-        <button onclick="setHero(${i})" class="h-1.5 rounded-full transition-all ${i === heroIndex ? 'w-6 bg-pink-500' : 'w-1.5 bg-white/30'}"></button>
-      `).join("");
-    }
-
-    function setHero(i) { heroIndex = i; renderHero(); }
-    setInterval(() => { heroIndex = (heroIndex + 1) % featuredGames.length; renderHero(); }, 4000);
-
-    function renderGames() {
-      const grid = document.getElementById("game-grid");
-      const empty = document.getElementById("empty-state");
-      const filtered = GAMES.filter(g => {
-        const matchCat = activeCategory === "Semua" || g.type === activeCategory;
-        const matchSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchSearch;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-
-      empty.classList.add("hidden");
-      grid.innerHTML = filtered.map(g => `
-        <a href="${g.link}" target="_blank" class="group relative block rounded-2xl overflow-hidden bg-zinc-900 aspect-[3/4] border border-white/10 shadow-lg active:scale-95 transition">
-          <img src="${g.poster}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/30 to-transparent"></div>
-          
-          <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-            <span class="bg-emerald-500 text-zinc-950 text-[9px] font-black px-2 py-0.5 rounded-md shadow">FREE</span>
-            <span class="bg-pink-600/90 backdrop-blur-md text-white text-[9px] font-bold px-2 py-0.5 rounded-md shadow">${g.badge}</span>
-          </div>
-
-          <div class="absolute bottom-3 left-3 right-3">
-            <h3 class="font-extrabold text-xs text-white leading-snug line-clamp-1 mb-1">${g.title}</h3>
-            <div class="flex items-center justify-between text-[10px] text-zinc-400">
-              <span>${g.category}</span>
-              <span class="glass text-zinc-200 px-2 py-0.5 rounded-md font-semibold">${g.size}</span>
-            </div>
-          </div>
-        </a>
-      `).join("");
-    }
-
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.className = "cat-btn glass text-zinc-300 text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap";
-        });
-        btn.className = "cat-btn bg-pink-600 text-white text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-md shadow-pink-600/20";
-        activeCategory = btn.dataset.cat;
-        renderGames();
-      });
-    });
-
-    document.getElementById("search-input").addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderGames();
-    });
-
-    renderHero();
-    renderGames();
-  </script>
-</body>
-</html>
+TerbaruNama A–Z
+Semua
+Action
+RPG
+Sports
+Adventure
+⚔️
+PHANTOM BLADE ZERO
+FREE
+VH
+145 GB
+Phantom Blade Zero
+★ 5.0
+Action
+Lihat maklumat
+🍥
+NARUTO ULTIMATE NINJA
+FREE
+18 GB
+Naruto Ultimate Ninja
+★ 5.0
+Action
+Lihat maklumat
+🐉
+DRAGON BALL Z
+FREE
+30 GB
+Dragon Ball Z: Kakarot
+★ 5.0
+Action
+Lihat maklumat
+🐒
+BLACK MYTH WUKONG
+FREE
+VH
+120 GB
+Black Myth Wukong
+★ 5.0
+Action
+Lihat maklumat
+✦
+ELDEN RING
+FREE
+50 GB
+Elden Ring
+★ 5.0
+RPG
+Lihat maklumat
+⚽
+FC 27
+FREE
+VH
+35 GB
+FC 27
+★ 5.0
+Sports
+Lihat maklumat
+Nota: Ini demo katalog. Label, saiz dan rating ialah kandungan contoh. Pautan muat turun hanya akan ditambah untuk game atau fail yang sah diedarkan.
+© 2026 Lacoka Nostra · Fan-made game catalogue
